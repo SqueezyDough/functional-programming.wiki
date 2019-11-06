@@ -15,9 +15,23 @@ A visualisation that shows all the different type of items. It starts as a singl
 
 #### Required data
 * Type
-* Lat/lat
+* Long/lat
+* Image
+* Description
+
+#### Optional data
+* Culture
 * Material
 * Size
+
+#### Categories
+* Clothes
+* Jewellery
+* Gear
+* Weapons
+* Photo's
+* Pots
+
 
 
 </details>
