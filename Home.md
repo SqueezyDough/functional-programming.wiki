@@ -139,6 +139,17 @@ indexOf returns -1 when it can't find the string and a positive number to indica
 #### Differences between the two functions
 I wanted a less strict function that can 'recognise' a title by looking if the string contains a keyword(s) instead of having to type all variants of it. For example, my dataset contained multiple entries of The hunger games. Some typed it as hunger games, hunger games and some added the to it. This required me to add all variant in the library. When using includes() together with some() I just check if the string contains the keyword instead of having to type all variants of it.
 
+### Filtering the trash
+```
+filterOptions.forEach(filter => {
+   const targetString = filter[0];
+   const newString = filter[1];
+
+   console.log(`[${targetString}] found in array, replace with [${newString}]`)
+   item = item.replace(targetString, newString)
+})
+
+```
 
 </details>
 
