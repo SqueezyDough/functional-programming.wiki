@@ -165,9 +165,12 @@ Once again, I use a foreach here because I don't need another array. The filter 
 
 The first item is what you want to remove and the second item is what you want to replace it with. 
 
-#### slice() and toUpper/Lowercase()
+#### slice(), charAt() and toUpper/Lowercase()
 One thing I haven't mentioned is that I make everything lowercase before filtering. This is because filtering is case-sensitive. When I'm finished I make the first character uppercase.
 
+```item = item.charAt(0).toUpperCase() + item.slice(1);```
+
+charAt selects a character with then provided index. I make that character uppercase. Next, I add add the uppercased letter to the item, but removes the 2nd character, because that is actually the lowercase first character.
 
 </details>
 
