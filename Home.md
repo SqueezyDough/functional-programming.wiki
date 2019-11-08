@@ -173,8 +173,9 @@ One thing I haven't mentioned is that I make everything lowercase before filteri
 charAt selects a character with then provided index. I make that character uppercase. Next, I add add the uppercased letter to the item, but removes the 2nd character, because that is actually the lowercase first character.
 
 ### Refactor cleanArray
-As mentioned previously the cleannArrat method
+As mentioned previously the cleannArray function did 2 different things. If you ook at this more closely, it actually did the same thing, but in a slightly different way. A strict mode and a non-strict mode. I refactored the function to make it more functional.
 
+I now call the filterString() function and pass the filters/library and a boolean.
 ```
 function cleanArray (array, filterOptions, library) {
     return array.map (item => {
@@ -193,6 +194,26 @@ function cleanArray (array, filterOptions, library) {
 
         return item;
     })
+}
+```
+
+```
+function filterString(string, filters, strict) {
+    filters.forEach ( filter => {
+        let oldString, newString = "";
+
+        if (!strict && arrayIncludes(string, filter)) {
+            oldString = string;
+            newString = filter[filter.length - 1]
+        } else {
+            oldString = filter[0];
+            newString = filter[1];
+        }
+
+        string = string.replace(oldString, newString);
+    })
+
+    return string;
 }
 ```
 
