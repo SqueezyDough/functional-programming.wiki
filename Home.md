@@ -125,6 +125,12 @@ function arrayIncludes (string, array){
 };
 ```
 
+A library item looks like this:
+
+`[["game of thrones", "got", "A game of Thrones"], [...]]`
+
+The first strings are the possible title variants and the last string is always the preferred title.
+
 The some() function tests whether a single item in the array passes a test. In this case I want to know if the string includes the testString which are the book titles variants in the library. This makes it less strict than using indexOf().
 
 #### indexOf()
@@ -139,6 +145,10 @@ indexOf returns -1 when it can't find the string and a positive number to indica
 #### Differences between the two functions
 I wanted a less strict function that can 'recognise' a title by looking if the string contains a keyword(s) instead of having to type all variants of it. For example, my dataset contained multiple entries of The hunger games. Some typed it as hunger games, hunger games and some added the to it. This required me to add all variant in the library. When using includes() together with some() I just check if the string contains the keyword instead of having to type all variants of it.
 
+#### replace()
+The replace() function is quite explanatory. It replaces a (sub)string with something else.
+```item = item.replace(item, preferredTitle)```
+
 ### Filtering the trash
 ```
 filterOptions.forEach(filter => {
@@ -148,8 +158,16 @@ filterOptions.forEach(filter => {
    console.log(`[${targetString}] found in array, replace with [${newString}]`)
    item = item.replace(targetString, newString)
 })
-
 ```
+Once again, I use a foreach here because I don't need another array. The filter contains the same structure as the library, but is more strict. Making it strict is important, because you want to explicitly define what you want to remove or replace. It's structured like this:
+
+``` const filterOptions = ["/", ""][...], ```
+
+The first item is what you want to remove and the second item is what you want to replace it with. 
+
+#### slice() and toUpper/Lowercase()
+One thing I haven't mentioned is that I make everything lowercase before filtering. This is because filtering is case-sensitive. When I'm finished I make the first character uppercase.
+
 
 </details>
 
