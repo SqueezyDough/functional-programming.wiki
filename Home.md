@@ -172,6 +172,30 @@ One thing I haven't mentioned is that I make everything lowercase before filteri
 
 charAt selects a character with then provided index. I make that character uppercase. Next, I add add the uppercased letter to the item, but removes the 2nd character, because that is actually the lowercase first character.
 
+### Refactor cleanArray
+As mentioned previously the cleannArrat method
+
+```
+function cleanArray (array, filterOptions, library) {
+    return array.map (item => {
+        item = item.toLowerCase();
+
+        // check if item is in library
+        if (library) {
+            item = filterString(item, library, false);
+        }
+
+        // filter other crap
+        item = filterString(item, filterOptions, true);
+
+        // capatalize the first character
+        item = capitaliseFirstCharacter(item)
+
+        return item;
+    })
+}
+```
+
 </details>
 
 
