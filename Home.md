@@ -90,11 +90,54 @@ A map function is almost the same as a foreach but returns another array instead
 My function is defined like this:
 ```
 function cleanArray (array, filterOptions, library) {
-   ...
+   array.map (item => {
+       ...
+   })
 }
 ```
 
-It takes 3 parameters, but the last one it optional.
+It takes 3 parameters, but the last one is optional.
+It wants an array to iterate over, filter options used to filter the array and a library to check for known titles. 
+
+The function basically contains to parts to handle to last 2 parameters. I recognise that this should be 2 separate functions, but for then sake of simplicity I've kept them in a single function.
+
+```
+if (library) {
+    library.forEach( titles => {
+         if (arrayIncludes(item, titles)) {
+               const preferredTitle = titles[titles.length - 1];
+
+               console.log(`[${item}] found in library, replace with preferred title [${preferredTitle}]`)
+               item = item.replace(item, preferredTitle)
+         }
+    })
+}
+```
+
+A library contains all possible titles from a book and a preferred title. Because this is optional I first check if there is a library. I use a forEach to iterate over the library. Because I already have a map function. I don't need another array, so I can use foreach.
+
+#### some() and includes()
+Next I check if the item is included in the library. I wrote a separate function to handle this.
+
+```
+function arrayIncludes (string, array){
+    return array.some( testString => string.includes(testString))
+};
+```
+
+The some() function tests whether a single item in the array passes a test. In this case I want to know if the string includes the testString which are the book titles variants in the library. This makes it less strict than using indexOf().
+
+#### indexOf()
+My first iteration of this functionality used indexOf.
+```
+function arrayIncludes (string, array){
+    return array.indexOf(string) > -1
+}
+```
+indexOf returns -1 when it can't find the string and a positive number to indicate where the item is located in the array. By using > -1 I get true when it has found the string and false if I don't find it.
+
+#### Differences between the two functions
+I wanted a less strict function that can 'recognise' a title by looking if the string contains a keyword(s) instead of having to type all variants of it. For example, my dataset contained multiple entries of The hunger games. Some typed it as hunger games, hunger games and some added the to it. This required me to add all variant in the library. When using includes() together with some() I just check if the string contains the keyword instead of having to type all variants of it.
 
 
 </details>
