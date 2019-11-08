@@ -197,6 +197,8 @@ function cleanArray (array, filterOptions, library) {
 }
 ```
 
+When its strict, it will exactly replace the first item from the array with the last.
+When not strict, it will look if the string contains the string and replace it with the last
 ```
 function filterString(string, filters, strict) {
     filters.forEach ( filter => {
@@ -204,11 +206,12 @@ function filterString(string, filters, strict) {
 
         if (!strict && arrayIncludes(string, filter)) {
             oldString = string;
-            newString = filter[filter.length - 1]
+
         } else {
             oldString = filter[0];
-            newString = filter[1];
         }
+
+        newString = filter[filter.length - 1]
 
         string = string.replace(oldString, newString);
     })
