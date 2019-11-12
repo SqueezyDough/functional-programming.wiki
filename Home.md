@@ -224,5 +224,12 @@ function filterString(string, filters, strict) {
 
 </details>
 
+<details>
+<summary> Weekly report 2 </summary>
+
+
+
+</details>
+
 
 
