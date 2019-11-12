@@ -35,6 +35,8 @@ A visualisation that shows all the different type of items. It starts as a singl
 * Weapons
 * Photo's
 * Pots
+* Maskers
+* Beelden
 
 </details>
 
