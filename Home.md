@@ -40,6 +40,30 @@ A visualisation that shows all the different type of items. It starts as a singl
 
 </details>
 
+### Explorative Sparql query
+```
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+
+SELECT ?typeLabel (COUNT(?cho) AS ?choAmount)
+WHERE {
+ ?cho edm:object ?type .
+ ?type skos:broader/skos:broader/skos:broader ?typeBT .
+ ?typeBT skos:prefLabel ?typeLabel .
+}
+GROUP BY ?typeLabel
+ORDER BY DESC(?choAmount)
+```
+
+I've created a simple Sparql query to explore the types that are most common in the database. The query counts the objects with the same type.
+
+#### Troubles 
+I've discovered that it is very difficult to fetch all items from a specific level. Some items have more subtypes than others which makes it so that the types depth isn't the same for all fetched types.
+
 ## Data cleaning
 I have cleaned up the favourite books column from the survey. 
 
