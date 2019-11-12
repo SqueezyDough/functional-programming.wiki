@@ -232,7 +232,7 @@ function filterString(string, filters, strict) {
 ### Trump 2020 election banner
 
 ![Trump svg banner](https://github.com/SqueezyDough/functional-programming/blob/master/wiki/svg-trump.png)
-I have created a Trump election banner with svg. The image contains the following elements:
+I have created a Trump election banner with svg. The svg contains rectangles, stars and text.
 
 #### Flag stripes
 ``` 
