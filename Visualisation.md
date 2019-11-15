@@ -1,3 +1,36 @@
+## How D3 works
+### Adding d3
+To add d3 to your poject you need to include the library. You can add the entire library like this 
+```
+<script type="text/javascript" src="https://d3js.org/d3.v4.min.js"></script>
+```
+
+However you now load all the modules of d3. It is cleaner to only add what you need. D3 is entirely modular so you can include specific packages.
+```
+import { select, json, geoPath } from 'd3
+```
+Keep in mind that you need a bundler like web pack or rolup to make this work.
+
+#### Versions
+Take a look at the version you are using because some examples use older versions which will not be compatible with your functions.
+
+### Functions
+#### Select
+```
+d3.select("body")
+```
+Select simply selects an element. You can use it to add more properties to it or do other stuff.
+```
+d3.select("body")
+	.append("svg")
+	.attr("width", diameter)
+	.attr("height", diameter)
+	.attr("class", "bubble");
+```
+
+#### enter
+Appends elements for every item in your data
+
 ## Experiment Bubble map
 At first I wanted to make the bubble map example first. However I couldn't find a good example that could proces my data. I tried multiple examples including the one from Laurens but none of them worked properly. In hindsight I know that I passed the wrong data. I thought the bubble map would calculate how bog a bubble should be based on the amount of items with the same name. However when I was working on the bubble diagram later I discovered that I should calculate these numbers beforehand, thus making it obvious I did the bubble map wrong.
 
