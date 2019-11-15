@@ -54,6 +54,14 @@ Get all data from the nodes descendants.
 ```
 Fills the text svg element with the Amount variable from the  data.
 
+#### Pack
+```
+let bubble = d3.pack(dataset)
+	.size([diameter, diameter])
+	.padding(2.5);
+```
+Pack creates a new circular layout. I changed the diameter so the diagram would be slightly bigger and I changed the padding so the bubbles wouldn't stick together.
+
 ## Experiment Bubble map
 At first I wanted to make the bubble map example first. However I couldn't find a good example that could proces my data. I tried multiple examples including the one from Laurens but none of them worked properly. In hindsight I know that I passed the wrong data. I thought the bubble map would calculate how bog a bubble should be based on the amount of items with the same name. However when I was working on the bubble diagram later I discovered that I should calculate these numbers beforehand, thus making it obvious I did the bubble map wrong.
 
