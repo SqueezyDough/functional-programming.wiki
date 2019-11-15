@@ -29,10 +29,30 @@ d3.select("body")
 ```
 
 #### Append
+```
+.append("g")
+```
+Appends new elements. Here I add `<g>` for every node.
 
+#### Enter
+```
+.enter()
+```
+Selects the items that are missing.
 
-#### enter
-Appends elements for every item in your data
+#### Data
+```
+.data(bubble(nodes).descendants())
+```
+Get all data from the nodes descendants.
+
+#### Text
+```
+.text(function(d) {
+     return d.data.Amount;
+})
+```
+Fills the text svg element with the Amount variable from the  data.
 
 ## Experiment Bubble map
 At first I wanted to make the bubble map example first. However I couldn't find a good example that could proces my data. I tried multiple examples including the one from Laurens but none of them worked properly. In hindsight I know that I passed the wrong data. I thought the bubble map would calculate how bog a bubble should be based on the amount of items with the same name. However when I was working on the bubble diagram later I discovered that I should calculate these numbers beforehand, thus making it obvious I did the bubble map wrong.
