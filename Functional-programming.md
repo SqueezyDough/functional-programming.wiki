@@ -162,5 +162,50 @@ utilsController.isStringANumber = function(string) {
 ```
 This function tests a string if it contains only numbers. It returns true or false. I used it to check whether a string is an amount or a name.
 
+### Query
+#### Define the function
+````
+function getDataSet (uri) {
+    const url ="https://api.data.netwerkdigitaalerfgoed.nl/datasets/ivo/NMVW/services/NMVW-34/sparql";
+
+    const theSaurusUrl = `<https://hdl.handle.net/20.500.11840/${uri}>`;
+
+    const query = `
+    PREFIX dc: <http://purl.org/dc/elements/1.1/>
+    PREFIX dct: <http://purl.org/dc/terms/>
+    PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+    PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+    PREFIX wgs84: <http://www.w3.org/2003/01/geo/wgs84_pos#>
+    PREFIX gn: <http://www.geonames.org/ontology#>
+
+    SELECT ?countryLabel
+           (COUNT(?cho) AS ?choCount)
+    WHERE {
+      ${theSaurusUrl} skos:narrower* ?type .
+      ?cho edm:object ?type .
+
+      ?cho dct:spatial ?place . # obj place
+      ?place skos:exactMatch/gn:parentCountry ?country .
+      ?country gn:name ?countryLabel .
+
+    } GROUP BY ?country ?countryLabel
+    ORDER BY DESC(?choCount)
+    `
+
+    return runQuery(url, query);
+}
+```
+#### Run the query
+```
+function runQuery(url, query) {
+    return fetch(url+"?query="+ encodeURIComponent(query) +"&format=json")
+    .then(res => res.json())
+    .then(json => {
+        return json.results.bindings;
+    });
+}
+```
+This function executes a query on a url and returns the results.
+
 
 
