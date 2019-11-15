@@ -11,6 +11,12 @@ Create a data visualisation that covers the entire collection
 ## Chosen angle: Type variety
 A visualisation that shows all the different type of items. It starts as a single sphere but can be transformed to show different categorical layouts/ordering like a map, materials, size?. Clicking on a type shows all items of that type (+ chosen filter).
 
+![Land](https://github.com/SqueezyDough/functional-programming/blob/master/wiki/land.png)
+Types are displayed in a bubble chart per country. The bigger the bubble, the more items the country contains.
+
+![Geo](https://github.com/SqueezyDough/functional-programming/blob/master/wiki/geo.png)
+There are different display methods to plot the types. Here you can see the bubbles plotted on a map
+
 <details>
 <summary> Data </summary>
 
