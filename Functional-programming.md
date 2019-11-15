@@ -137,3 +137,30 @@ One thing I haven't mentioned is that I make everything lowercase before filteri
 ```item = item.charAt(0).toUpperCase() + item.slice(1);```
 
 charAt selects a character with then provided index. I make that character uppercase. Next, I add add the uppercased letter to the item, but removes the 2nd character, because that is actually the lowercase first character.
+
+## Functions visualisation
+### Utility functions
+I wrote a separate module that included some handy utility functions
+```
+// capitalise first char from string
+utilsController.capitaliseFirstCharacter = function(string) {
+    return string.charAt(0).toUpperCase() + string.slice(1);
+}
+
+// --> "string" = "String"
+```
+This function capitalises the first character from a string. I used this in my query so when you add "kleding" it would also add "Kleding" in the query. It returns the string
+
+
+```
+// checks if string contains only numbers
+utilsController.isStringANumber = function(string) {
+    return /^\d+$/.test(string);
+}
+
+// --> true/false
+```
+This function tests a string if it contains only numbers. It returns true or false. I used it to check whether a string is an amount or a name.
+
+
+
