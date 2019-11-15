@@ -40,6 +40,12 @@ Selects all elements from the DOM. Here I select all nodes.
 ```
 Appends new elements. Here I add `<g>` for every node.
 
+#### Hierarchy
+```
+let nodes = d3.hierarchy(dataset)
+```
+.hierarchy creates a root node from my dataset structure.
+
 #### Enter
 ```
 .enter()
