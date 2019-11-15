@@ -61,4 +61,7 @@ I've created a simple Sparql query to explore the types that are most common in 
 #### Troubles 
 I've discovered that it is very difficult to fetch all items from a specific level. Some items have more subtypes than others which makes it so that the types depth isn't the same for all fetched types.
 
+## Cleaning the survey
+I've spend almost a week to clean the data from the survey in a functional manner. The results can be found [here](url).
+
 
