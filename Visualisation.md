@@ -1,6 +1,7 @@
 
 
-
+## Experiment bubble chart
+It was hard to find a good example that does exactly what I want. I first settled on this example. I was able 
 [Link](https://www.pubnub.com/blog/fun-with-d3js-data-visualization-eye-candy-with-streaming-json/) to experiment visualisation
 
 ## Changing the example
