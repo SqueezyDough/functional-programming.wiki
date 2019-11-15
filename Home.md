@@ -136,6 +136,9 @@ I went with this query instead. It counts the amount of items in a country where
 I've discovered that it is very difficult to fetch all items from a specific level. Some items have more subtypes than others which makes it so that the types depth isn't the same for all fetched types.
 
 ## Functional programming
-I've spend almost a week to clean the data from the survey in a functional manner. The results can be found [here](https://github.com/SqueezyDough/functional-programming/wiki/Functional-programming) as well as other things I have done with the visualisation.
+I've spend almost a week to clean the data from the survey in a functional manner. The results can be found below as well as other things I have done with the visualisation.
+
+* [Experiments programming](https://github.com/SqueezyDough/functional-programming/wiki/Experiments)
+* [Functional programming](https://github.com/SqueezyDough/functional-programming/wiki/Functional-programming)
 
 
