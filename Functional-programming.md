@@ -4,7 +4,7 @@ Fuctional programming is a style of programming where you create reusable functi
 ## Differences with object oriented programming (OOP)
 OOP is another programming style that creates reusable objects instead and includes methods that execute specific object related functionality instead. This has been my programming style for years now, but I am shifting now to a more functional programming style because it gives me more readable and reusable code. It is easier to repeat yourself with a OOP style while a more functional style challenges you to create elegant reusable code. I'm sure you can do this with OOP as well, but does not require you to do so, which makes it more forgiving than functional programming.
 
-## Data cleaning
+## Data cleaning (Survey)
 I have cleaned up the favourite books column from the survey. 
 
 ### Create an array from a string
