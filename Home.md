@@ -1,7 +1,4 @@
-# Weekly reports
-
-<details>
-<summary> Weekly report 1 </summary>
+# Sprint report
 
 ## Client challenge
 Create a data visualisation that covers the entire collection
@@ -112,13 +109,6 @@ function filterString(string, filters, strict) {
     return string;
 }
 ```
-
-</details>
-
-<details>
-<summary> Weekly report 2 </summary>
-
-</details>
 
 
 
