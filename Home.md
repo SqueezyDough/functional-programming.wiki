@@ -106,7 +106,10 @@ WHERE {
 }
 ```
 
-Turned out that d3 works a bit different than expected, so I needed to change the query. To present items inside a bubble chart d3 only wants a name and a number. D3 doesn't actually count the items itself. At least, not in all the examples out there. It might still be possible though, however I find it better to do this client/server-side  and use d3 only to present data. This creates a clear separation of concerns and what different modules do/should do.
+#### Troubles 
+I've discovered that it is very difficult to fetch all items from a specific level. Some items have more subtypes than others which makes it so that the types depth isn't the same for all fetched types.
+
+It turned out that d3 works a bit different than I perviously expected, so I needed to change the query. To present items inside a bubble chart d3 only wants a name and a number. D3 doesn't actually count the items itself. At least, not in all the examples out there. It might still be possible though, however I find it better to do this client/server-side  and use d3 only to present data. This creates a clear separation of concerns and what different modules do/should do.
 
 #### Counting items in categories
 ```
@@ -132,8 +135,6 @@ ORDER BY DESC(?choCount)
 ```
 I went with this query instead. It counts the amount of items in a country where the category is a term master uri. Ivo thought this would be better than the previous query, because it is a broader term and this includes all items where the other query simply looked at items that had 'clothing' in the type title.
 
-#### Troubles 
-I've discovered that it is very difficult to fetch all items from a specific level. Some items have more subtypes than others which makes it so that the types depth isn't the same for all fetched types.
 
 ## Functional programming
 I've spend almost a week to clean the data from the survey in a functional manner. The results can be found below as well as other things I have done with the visualisation.
