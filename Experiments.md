@@ -1,3 +1,82 @@
+# Modules
+I've experimented with client-side modules. To do so I created a utility file which contains handy utility functions. 
+
+## Import a file
+```
+import * as utils from "./utils.js"
+```
+On the top of the document you need to import your file you want to use. I've noticed that this only works properly if you import the file from the same directory. If it was in another directly I would get a 404 error.
+
+## Export functions
+```
+export { splitString, cleanArray }
+```
+
+### Public functions
+In my utils.js file I export 2 functions. However the file contains more than only 2 functions. The split string and the clean array function are the function I want to export. They do use the other functions, but those are not important to be accessible from other files. Therefore I decided to keep them private.
+```
+export { splitString, cleanArray }
+
+// splits a string using 1 or more separators
+function splitString (string, ...separators) {
+    let regEx = new RegExp(separators.join("|"))
+    return string.split(regEx)
+}
+
+// replaces chars from string
+// takes an array that requires cleaning as the first argument
+// takes a second array of array(s) that contains an array with a target string and a new string
+function cleanArray (array, filterOptions, library) {
+    return array.map (item => {
+        item = item.toLowerCase();
+
+        // check if item is in library
+        if (library) {
+            item = filterString(item, library, false);
+        }
+
+        // filter other crap
+        item = filterString(item, filterOptions, true);
+
+        // capatalize the first character
+        item = capitaliseFirstCharacter(item)
+
+        return item;
+    })
+}
+```
+
+### Private functions
+These functions are only accessible by the utils file itself and can not be used among other files. That is because they are important for the public utility functions, but not important for my index.js file for example.
+```
+function filterString(string, filters, strict) {
+    filters.forEach ( filter => {
+        let oldString, newString = "";
+
+        if (!strict && arrayIncludes(string, filter)) {
+            oldString = string;
+
+        } else {
+            oldString = filter[0];
+        }
+
+        newString = filter[filter.length - 1]
+
+        string = string.replace(oldString, newString);
+    })
+
+    return string;
+}
+
+function arrayIncludes (string, array){
+    return array.some( testString => string.includes(testString))
+};
+
+function capitaliseFirstCharacter(string) {
+    return string.charAt(0).toUpperCase() + string.slice(1);
+}
+```
+
 # Refactors
 ## Check type of string
 I tried to check the type of the string and add the correct property. However all types in the end were strings.
