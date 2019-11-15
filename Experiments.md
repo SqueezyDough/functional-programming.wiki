@@ -13,7 +13,22 @@ let obj = {}
                }
          })
 
-    return obj;
+         return obj;
+```
+
+So I refactored the code to check if the string contained only numbers. If so, I would know that this is the amount value and the other value is the name value. This is a edited version of Laurens's code that only cleaned the data. This example also transforms it to the right structure for d3.
+```
+let obj = {}
+     Object.entries(item)
+           .forEach(([key, propValue]) => {
+                 if (utils.isStringANumber(propValue.value)) {
+                       obj.Amount = propValue.value
+                 } else {
+                       obj.Name = propValue.value
+                 }
+            })
+
+            return obj;
 ```
 
 ## Transform and clean data
