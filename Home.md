@@ -108,10 +108,32 @@ WHERE {
 
 Turned out that d3 works a bit different than expected, so I needed to change the query. To present items inside a bubble chart d3 only wants a name and a number. D3 doesn't actually count the items itself. At least, not in all the examples out there. It might still be possible though, however I find it better to do this client/server-side  and use d3 only to present data. This creates a clear separation of concerns and what different modules do/should do.
 
-#### Troubles 
-I've discovered that it is very difficult to fetch all items from a specific level. Some items have more subtypes than others which makes it so that the types depth isn't the same for all fetched types. 
+#### Counting items in categories
+```
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX wgs84: <http://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX gn: <http://www.geonames.org/ontology#>
 
-### 
+SELECT ?countryLabel
+       (COUNT(?cho) AS ?choCount)
+WHERE {
+  <https://hdl.handle.net/20.500.11840/termmaster13435> skos:narrower* ?type .
+  ?cho edm:object ?type .
+
+  ?cho dct:spatial ?place . # obj place  
+  ?place skos:exactMatch/gn:parentCountry ?country .  
+  ?country gn:name ?countryLabel .
+
+} GROUP BY ?country ?countryLabel
+ORDER BY DESC(?choCount) 
+```
+I went with this query instead. It counts the amount of items in a country where the category is a term master uri. Ivo thought this would be better than the previous query, because it is a broader term and this includes all items where the other query simply looked at items that had 'clothing' in the type title.
+
+#### Troubles 
+I've discovered that it is very difficult to fetch all items from a specific level. Some items have more subtypes than others which makes it so that the types depth isn't the same for all fetched types.
 
 ## Cleaning the survey
 I've spend almost a week to clean the data from the survey in a functional manner. The results can be found [here](https://github.com/SqueezyDough/functional-programming/wiki/Functional-programming).
