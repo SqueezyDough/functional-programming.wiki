@@ -11,9 +11,10 @@ On the top of the document you need to import your file you want to use. I've no
 ```
 export { splitString, cleanArray }
 ```
+In my utils.js file I export 2 functions. However the file contains more than only 2 functions. 
 
 ### Public functions
-In my utils.js file I export 2 functions. However the file contains more than only 2 functions. The split string and the clean array function are the function I want to export. They do use the other functions, but those are not important to be accessible from other files. Therefore I decided to keep them private.
+The split string and the clean array function are the function I want to export. They do use the other functions, but those are not important to be accessible from other files. Therefore I decided to keep them private.
 ```
 export { splitString, cleanArray }
 
