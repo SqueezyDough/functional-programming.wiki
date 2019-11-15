@@ -140,5 +140,6 @@ I've spend almost a week to clean the data from the survey in a functional manne
 
 * [Experiments programming](https://github.com/SqueezyDough/functional-programming/wiki/Experiments)
 * [Functional programming](https://github.com/SqueezyDough/functional-programming/wiki/Functional-programming)
+* [D3](https://github.com/SqueezyDough/functional-programming/wiki/D3)
 
 
