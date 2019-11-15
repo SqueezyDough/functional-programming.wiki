@@ -3,7 +3,21 @@ At first I wanted to make the bubble map example first. However I couldn't find 
 
 ## Experiment bubble chart
 It was hard to find a good example that does exactly what I want. I first settled with [this](https://www.pubnub.com/blog/fun-with-d3js-data-visualization-eye-candy-with-streaming-json/) example. I was able 
-to get my data in this chart, but it presented the data in a weird manner. The data sorted from small to large. This looked really weird with my data, because Indonesia is a really large bubble. I discovered lots of other people were also experimenting with different bubble charts. Marc found a good example which presented the data the way I wanted to so I also used his source.
+to get my data in this chart, but it presented the data in a weird manner. The data sorted from small to large. This looked really weird with my data, because Indonesia is a really large bubble. There was also no text inside these bubbles which made it so you couldn't see what a bubble represented. I end up changing g this by adding attributes to the `<circle>` element, which I could than fetch with javascript by selecting the attribute.
+```
+data.forEach( (obj) => {
+    newDataSet.push({
+         name: obj.country, className: obj.country.toLocaleLowerCase(), size: obj.amount
+    })
+})
+```
+Here I add the name and the amount to the dataset object so I could later make attributes out of them.
+```
+.atr("name", d.name)
+```
+
+
+I discovered lots of other people were also experimenting with different bubble charts. Marc found a good example which presented the data the way I wanted to so I also used his source.
 
 ## Changing the example
 I ended up using code from [this](https://bl.ocks.org/alokkshukla/3d6be4be0ef9f6977ec6718b2916d168) example. It did already what I wanted, but a the data was hard coded. So the first thing I did is request data from the server to use in my d3 visualisation.
