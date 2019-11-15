@@ -14,7 +14,7 @@ Keep in mind that you need a bundler like web pack or rolup to make this work.
 #### Versions
 Take a look at the version you are using because some examples use older versions which will not be compatible with your functions.
 
-### Functions
+### D3 Functions
 #### Select
 ```
 d3.select("body")
